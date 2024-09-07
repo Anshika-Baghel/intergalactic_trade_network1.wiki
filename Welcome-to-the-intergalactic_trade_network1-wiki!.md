@@ -20,26 +20,27 @@ Git: For source code version control
 Local Development Setup
 Step 1: Clone the Repository
 
-git clone https://github.com/Anshika-Baghel/intergalactic_trade_network.git
+git clone github_repo_link
 cd intergalactic-trade-network
 Step 2: Install Dependencies
 npm install
 Step 3: Set Environment Variables
 Create a .env file in the root directory with the following content:
 
-PORT=5000
-MONGODB_URI=mongodb://localhost:27017/intergalactic_trade_network
+PORT=$PORT_NO
+MONGODB_URI=YOUR_DATABASE_URI
 
 Step 4: Run the Server
 node server.js
 
-3. Instructions for Testing API 
+3. Instructions for Testing API via Postman
 Testing API Endpoints
 Using Postman or curl
 Get Trade by Transaction ID:
 
-curl -X GET http://localhost:5000/api/trade/60e9fbb10e849303dcae2bd7
-Response example:
+Sample test case:
+ GET http://localhost:5000/api/trade/60e9fbb10e849303dcae2bd7
+Expected sample Response result:
 
 json
 {
@@ -51,25 +52,16 @@ json
 }
 Get Cargo by Shipment ID:
 
-curl -X GET http://localhost:5000/api/cargo/60e9fbb10e849303dcae2bd4
+GET http://localhost:5000/api/cargo/60e9fbb10e849303dcae2bd4
 Get Inventory by Space Station ID:
 
-curl -X GET http://localhost:5000/api/inventory/earth_station
-Update Real-Time Cargo/Trade Status:
-
-Use the following request to simulate real-time updates:
-
-curl -X POST http://localhost:5000/api/cargo/update \
-  -H "Content-Type: application/json" \
-  -d '{"cargoId": "60e9fbb10e849303dcae2bd4", "newStatus": "Delivered"
+GET http://localhost:5000/api/inventory/earth_station
 
 4. Known Limitations and Potential Improvements
 Known Limitations
 Lack of Authentication: Currently, the system does not implement any authentication or authorization, which may be necessary to secure sensitive trade and cargo information.
 
 Monolithic Architecture: While the current monolithic architecture is simple to implement, it may not scale well for larger intergalactic networks with many space stations and trades.
-
-
 
 Potential Improvements
 Microservices Architecture: As the network grows, transitioning to a microservices architecture would allow for independent scaling of the trade, cargo, and inventory services.
