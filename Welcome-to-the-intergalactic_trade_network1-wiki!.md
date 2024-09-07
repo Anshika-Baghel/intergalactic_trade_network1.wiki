@@ -20,7 +20,7 @@ Git: For source code version control
 Local Development Setup
 Step 1: Clone the Repository
 
-git clone https://github.com/yourusername/intergalactic-trade-network.git
+git clone https://github.com/Anshika-Baghel/intergalactic-trade-network.git
 cd intergalactic-trade-network
 Step 2: Install Dependencies
 npm install
